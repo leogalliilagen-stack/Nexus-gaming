@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS GAMING - Arcade Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+    
+    <div class="menu-container" id="menuContainer">
+        <header class="main-header">
+            <div class="logo">
+                <span class="logo-icon">🎮</span>
+                <h1>NEXUS GAMING</h1>
+            </div>
+            <div class="user-stats">
+                <span class="stat">Total Score: <strong id="totalScore">0</strong></span>
+                <span class="stat">Games Played: <strong id="gamesPlayed">0</strong></span>
+            </div>
+        </header>
+
+        <div class="game-grid">
+            <div class="game-card" onclick="startGame('shooter')">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="game-icon">🚀</div>
+                    <h2>Space Shooter</h2>
+                    <p>Verteidige die Galaxie gegen Aliens</p>
+                    <div class="game-stats">
+                        <span>🏆 High: <strong id="shooterHigh">0</strong></span>
+                    </div>
+                    <button class="play-btn">SPIELEN</button>
+                </div>
+            </div>
+
+            <div class="game-card" onclick="startGame('snake')">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="game-icon">🐍</div>
+                    <h2>Neon Snake</h2>
+                    <p>Klassisches Snake mit Style</p>
+                    <div class="game-stats">
+                        <span>🏆 High: <strong id="snakeHigh">0</strong></span>
+                    </div>
+                    <button class="play-btn">SPIELEN</button>
+                </div>
+            </div>
+
+            <div class="game-card" onclick="startGame('breakout')">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="game-icon">🎯</div>
+                    <h2>Cyber Breakout</h2>
+                    <p>Zerstöre alle Blöcke</p>
+                    <div class="game-stats">
+                        <span>🏆 High: <strong id="breakoutHigh">0</strong></span>
+                    </div>
+                    <button class="play-btn">SPIELEN</button>
+                </div>
+            </div>
+
+            <div class="game-card" onclick="startGame('memory')">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="game-icon">🧠</div>
+                    <h2>Memory Matrix</h2>
+                    <p>Teste dein Gedächtnis</p>
+                    <div class="game-stats">
+                        <span>🏆 Best: <strong id="memoryHigh">0</strong> moves</span>
+                    </div>
+                    <button class="play-btn">SPIELEN</button>
+                </div>
+            </div>
+
+            <div class="game-card" onclick="startGame('racing')">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="game-icon">🏎️</div>
+                    <h2>Speed Racer</h2>
+                    <p>Rase durch den Verkehr</p>
+                    <div class="game-stats">
+                        <span>🏆 High: <strong id="racingHigh">0</strong></span>
+                    </div>
+                    <button class="play-btn">SPIELEN</button>
+                </div>
+            </div>
+
+            <div class="game-card" onclick="startGame('pong')">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="game-icon">🏓</div>
+                    <h2>Quantum Pong</h2>
+                    <p>Retro Pong vs AI</p>
+                    <div class="game-stats">
+                        <span>🏆 High: <strong id="pongHigh">0</strong></span>
+                    </div>
+                    <button class="play-btn">SPIELEN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container hidden" id="gameContainer">
+        <div class="game-header">
+            <button class="back-btn" onclick="returnToMenu()">
+                <span>←</span> ZURÜCK ZUM MENÜ
+            </button>
+            <div class="game-info">
+                <h2 id="currentGameTitle"></h2>
+                <div class="game-stats-bar">
+                    <span>Score: <strong id="gameScore">0</strong></span>
+                    <span id="gameExtraInfo"></span>
+                </div>
+            </div>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <script src="games.js"></script>
+</body>
+</html>
